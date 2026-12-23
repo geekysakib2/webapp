@@ -1,0 +1,344 @@
+/* =========================================
+   Nothing OS Theme Tokens (Light Mode Default)
+   ========================================= */
+:root {
+  --bg-primary: #f4f4f2;
+  --bg-grid-dot: rgba(0, 0, 0, 0.08);
+  --surface: #ffffff;
+  --surface-elevated: #ecece8;
+  --border-color: rgba(0, 0, 0, 0.16);
+  --border-strong: #000000;
+  --text-primary: #0a0a0a;
+  --text-secondary: #5e5e5e;
+
+  --btn-primary-bg: #0a0a0a;
+  --btn-primary-text: #ffffff;
+  --btn-accent-bg: #d71921; /* Signature Nothing OS Red */
+  --btn-accent-text: #ffffff;
+
+  --font-display: "Space Grotesk", "Space Mono", monospace;
+  --font-mono: "Space Grotesk", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 32px;
+  --radius-input: 20px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.06);
+  --ease-nothing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================
+   Automatic Dark Mode (Device Preference)
+   ========================================= */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #000000;
+    --bg-grid-dot: rgba(255, 255, 255, 0.12);
+    --surface: #111111;
+    --surface-elevated: #1b1b1b;
+    --border-color: rgba(255, 255, 255, 0.18);
+    --border-strong: #ffffff;
+    --text-primary: #f5f5f5;
+    --text-secondary: #8c8c8c;
+
+    --btn-primary-bg: #f5f5f5;
+    --btn-primary-text: #000000;
+    --btn-accent-bg: #d71921;
+    --btn-accent-text: #ffffff;
+
+    --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.65);
+  }
+}
+
+/* =========================================
+   Reset & Base Layout
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100svh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 18px;
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Subtle dot-matrix wallpaper */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(var(--bg-grid-dot) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* =========================================
+   Header & Dot-Matrix Title
+   ========================================= */
+.app-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--btn-accent-bg);
+  box-shadow: 0 0 0 3px rgba(215, 25, 33, 0.2);
+}
+
+.app-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   Main Gateway Card
+   ========================================= */
+.gateway-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  padding-left: 6px;
+}
+
+/* Oversized Nothing OS Input Boxes */
+.os-input {
+  width: 100%;
+  height: 68px;
+  padding: 0 22px;
+  border-radius: var(--radius-input);
+  border: 1.5px solid var(--border-color);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  outline: none;
+  transition: border-color 0.2s var(--ease-nothing),
+    background-color 0.2s var(--ease-nothing),
+    transform 0.18s var(--ease-nothing);
+}
+
+.os-input::placeholder {
+  color: var(--text-secondary);
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.os-input:focus {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+
+/* Hide default number input spinners */
+.os-input[type="number"]::-webkit-inner-spin-button,
+.os-input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* =========================================
+   Oversized Buttons & Nothing OS Click Animation
+   ========================================= */
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.os-btn {
+  position: relative;
+  height: 68px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  user-select: none;
+  transition: transform 0.16s var(--ease-nothing),
+    filter 0.18s ease,
+    box-shadow 0.2s var(--ease-nothing);
+}
+
+.btn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.85;
+  transition: transform 0.2s var(--ease-nothing);
+}
+
+.os-btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.os-btn-accent {
+  background: var(--btn-accent-bg);
+  color: var(--btn-accent-text);
+}
+
+.os-btn:hover {
+  filter: brightness(1.06);
+}
+
+
+/* Tactile Nothing OS Press Animation */
+.os-btn:active,
+.os-btn.is-pressed {
+  transform: scale(0.93);
+  filter: brightness(0.92);
+}
+
+.os-btn:active .btn-dot,
+.os-btn.is-pressed .btn-dot {
+  transform: scale(1.45);
+}
+.os-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+
+/* Ripple ring spawned on click */
+.os-ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255, 255, 255, 0.28);
+  animation: nothing-ripple 0.48s var(--ease-nothing) forwards;
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .os-btn-primary .os-ripple {
+    background: rgba(0, 0, 0, 0.18);
+  }
+}
+
+@keyframes nothing-ripple {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   Feedback / Status Message
+   ========================================= */
+.status-message {
+  min-height: 22px;
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.status-message.is-error {
+  color: var(--btn-accent-bg);
+}
+
+.status-message.is-success {
+  color: var(--text-primary);
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+.app-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 28px;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Small screens: stack buttons cleanly */
+@media (max-width: 400px) {
+  .button-row {
+    grid-template-columns: 1fr;
+  }
+}

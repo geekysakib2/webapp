@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSR B2B Portal</title>
+  <!-- Nothing OS inspired dot-matrix & monospace fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="app-wrapper">
+    <header class="app-header">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>ROCKET</span>
+      </div>
+      <h1 class="app-title">DSR B2B PORTAL</h1>
+    </header>
+
+    <section class="gateway-card" aria-label="Payment Gateway Form">
+      <form id="gatewayForm" novalidate>
+        <!-- Number Input -->
+        <div class="field-group">
+          <label for="numberInput" class="field-label">NUMBER</label>
+          <input
+            type="tel"
+            id="numberInput"
+            class="os-input"
+            placeholder="01XXXXXXXXX"
+            inputmode="numeric"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Amount Input -->
+        <div class="field-group">
+          <label for="amountInput" class="field-label">AMOUNT (BDT)</label>
+          <input
+            type="number"
+            id="amountInput"
+            class="os-input"
+            placeholder="0"
+            min="1"
+            step="any"
+            inputmode="numeric"
+          />
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-row">
+          <button
+            type="button"
+            id="cashInBtn"
+            class="os-btn os-btn-primary"
+            data-action="Cash In"
+          >
+            <span class="btn-dot"></span>
+            <span>Cash In</span>
+          </button>
+
+          <button
+            type="button"
+            id="cashOutBtn"
+            class="os-btn os-btn-accent"
+            data-action="Cash Out"
+          >
+            <span class="btn-dot"></span>
+            <span>Cash Out</span>
+          </button>
+        </div>
+
+        <!-- Status / Feedback Output -->
+        <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    ©2026 SAKIB HASAN
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
